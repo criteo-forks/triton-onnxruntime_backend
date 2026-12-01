@@ -95,6 +95,8 @@ option(TRITON_ENABLE_ONNXRUNTIME_TENSORRT
   "Enable TensorRT execution provider for ONNXRuntime backend in server" OFF)
 option(TRITON_ENABLE_ONNXRUNTIME_OPENVINO
   "Enable OpenVINO execution provider for ONNXRuntime backend in server" OFF)
+option(TRITON_ENABLE_ONNXRUNTIME_TELEMETRY
+  "Build ONNXRuntime with its telemetry enabled (disabled by default)" OFF)
 set(TRITON_BUILD_CONTAINER "" CACHE STRING "Container to use as a base for build")
 set(TRITON_BUILD_ONNXRUNTIME_VERSION "" CACHE STRING "ONNXRuntime version to build")
 set(TRITON_BUILD_ONNXRUNTIME_OPENVINO_VERSION "" CACHE STRING "ONNXRuntime OpenVINO version to build")
@@ -380,6 +382,10 @@ if(TRITON_ONNXRUNTIME_DOCKER_BUILD)
   if(NOT TRITON_ONNXRUNTIME_DOCKER_BUILD_NETWORK STREQUAL "")
     set(_DOCKER_BUILD_NETWORK_ARGS "--network=${TRITON_ONNXRUNTIME_DOCKER_BUILD_NETWORK}")
   endif() # TRITON_ONNXRUNTIME_DOCKER_BUILD_NETWORK
+
+  if(${TRITON_ENABLE_ONNXRUNTIME_TELEMETRY})
+    set(_GEN_FLAGS ${_GEN_FLAGS} "--ort-telemetry")
+  endif() # TRITON_ENABLE_ONNXRUNTIME_TELEMETRY
 
   # Optional ONNX Runtime mirror, supplied by CI through the environment. It
   # may carry a credential, so it is read here rather than cached and is passed
