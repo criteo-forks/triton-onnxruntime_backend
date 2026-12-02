@@ -413,6 +413,7 @@ def run_builder_in_triton_build_container(
             "VCPKG_TARGET_TRIPLET",
             "CCACHE_REMOTE_ONLY",
             "CCACHE_REMOTE_STORAGE",
+            "TRITON_MS_ONNXRUNTIME_GIT_REPOSITORY",
         ]
     )
     if build.FLAGS.use_user_docker_config and os.path.exists(
