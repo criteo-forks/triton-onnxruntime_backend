@@ -277,6 +277,7 @@ def _ort_identity_cmake_args(cmake_args):
     ort_keys = {
         "TRITON_BUILD_CONTAINER",
         "TRITON_ENABLE_ONNXRUNTIME_OPENVINO",
+        "TRITON_ENABLE_ONNXRUNTIME_TELEMETRY",
         "TRITON_ENABLE_ONNXRUNTIME_TENSORRT",
     }
     result = []
